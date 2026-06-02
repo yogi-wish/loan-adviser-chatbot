@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AI Loan Advisor Chatbot</title>
+  <link rel="stylesheet" href="src/style.css" />
+</head>
+<body>
+  <div class="app-wrapper">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <span class="logo-icon">🏦</span>
+          <span class="logo-text">LoanAI</span>
+        </div>
+        <p class="tagline">Your Smart Loan Advisor</p>
+      </div>
+
+      <div class="profile-section">
+        <h3>Your Profile</h3>
+        <div class="profile-form">
+          <label>Monthly Income (₹)</label>
+          <input type="number" id="income" placeholder="e.g. 50000" />
+
+          <label>Employment Type</label>
+          <select id="employment">
+            <option value="">Select...</option>
+            <option value="salaried">Salaried</option>
+            <option value="self_employed">Self-Employed</option>
+            <option value="business_owner">Business Owner</option>
+            <option value="freelancer">Freelancer</option>
+          </select>
+
+          <label>Existing EMI (₹/month)</label>
+          <input type="number" id="existing_emi" placeholder="e.g. 5000" />
+
+          <label>Credit Score (approx)</label>
+          <select id="credit_score">
+            <option value="">Select...</option>
+            <option value="excellent">Excellent (750+)</option>
+            <option value="good">Good (700-749)</option>
+            <option value="fair">Fair (650-699)</option>
+            <option value="poor">Poor (&lt;650)</option>
+          </select>
+
+          <button id="save-profile" onclick="saveProfile()">Save Profile</button>
+        </div>
+        <div id="profile-saved" class="profile-saved hidden">✅ Profile saved!</div>
+      </div>
+
+      <div class="quick-actions">
+        <h3>Quick Starts</h3>
+        <button class="quick-btn" onclick="sendQuick('I need a personal loan of ₹2,00,000')">Personal Loan ₹2L</button>
+        <button class="quick-btn" onclick="sendQuick('Compare 12 month vs 24 month tenure for ₹1,00,000 loan')">Compare Tenures</button>
+        <button class="quick-btn" onclick="sendQuick('What loan am I eligible for?')">Check Eligibility</button>
+        <button class="quick-btn" onclick="sendQuick('I need a business loan for my SME')">SME Loan</button>
+      </div>
+
+      <div class="disclaimer-box">
+        <p>⚠️ All recommendations are indicative. Final approval subject to underwriting & verification.</p>
+      </div>
+    </aside>
+
+    <!-- Main Chat Area -->
+    <main class="chat-area">
+      <div class="chat-header">
+        <div class="chat-header-info">
+          <h2>AI Loan Advisor</h2>
+          <span class="status-dot"></span><span class="status-text">Online</span>
+        </div>
+        <div class="chat-header-actions">
+          <button class="btn-icon" onclick="downloadSummary()" title="Download Summary">📄</button>
+          <button class="btn-icon" onclick="clearChat()" title="Clear Chat">🗑️</button>
+        </div>
+      </div>
+
+      <div class="chat-messages" id="chat-messages">
+        <!-- Welcome message -->
+        <div class="message bot-message">
+          <div class="avatar bot-avatar">🤖</div>
+          <div class="bubble">
+            <p>Hello! I'm your <strong>AI Loan Advisor</strong>. I can help you:</p>
+            <ul>
+              <li>Find the right loan product for your needs</li>
+              <li>Calculate EMI, total interest & repayment</li>
+              <li>Compare different tenures & products</li>
+              <li>Understand your eligibility</li>
+            </ul>
+            <p>Please fill in your profile on the left, then tell me — <em>how much do you need and for what purpose?</em></p>
+            <p class="disclaimer-inline">⚠️ Recommendations are indicative only. Final approval depends on underwriting & verification.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="chat-input-area">
+        <div class="typing-indicator hidden" id="typing-indicator">
+          <span></span><span></span><span></span>
+        </div>
+        <div class="input-row">
+          <textarea id="user-input" placeholder="Ask me about loans, EMI, eligibility..." rows="1"
+            onkeydown="handleKey(event)" oninput="autoResize(this)"></textarea>
+          <button id="send-btn" onclick="sendMessage()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="src/products.js"></script>
+  <script src="src/calculator.js"></script>
+  <script src="src/eligibility.js"></script>
+  <script src="src/chatbot.js"></script>
+</body>
+</html>
